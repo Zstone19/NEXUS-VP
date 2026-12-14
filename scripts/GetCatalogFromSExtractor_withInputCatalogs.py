@@ -521,7 +521,7 @@ def bkgsub_fluxes(im_diff, im_err, im_mask, x, y, fname_apcorr, band, r1=1, subt
 matching_radius = 0.1 #arcsec
 
 names = ['wide', 'deep']
-epochs = ['01', '03']
+epochs = ['01', '06']
 bands = ['F200W', 'F444W']
 
 name_prefix = '{}{}_{}{}'.format(names[0], epochs[0], names[1], epochs[1])
@@ -689,8 +689,6 @@ empty_mask_f200w = np.array([ x in emptydat_f200w['LABEL'].data for x in cutout_
 
 #In mask
 bad_mask_f200w_1 = np.zeros(len(dat_f200w_stacked), dtype=bool)
-# bad_mask_f200w_1[~empty_mask_f200w] = sfftmask_f200w[yvals, xvals][~empty_mask_f200w] #For non-empty cutouts, use sfft mask
-# bad_mask_f200w_1[empty_mask_f200w] = submask_f200w[yvals, xvals][empty_mask_f200w] #For empty cutouts, use sub mask
 bad_mask_f200w_1 = submask_f200w[yvals, xvals] #Use sub mask for everything
 bad_mask_f200w_1[ xvals<0 ] = True
 bad_mask_f200w_1[ yvals<0 ] = True
@@ -713,8 +711,6 @@ empty_mask_f444w = np.array([ x in emptydat_f444w['LABEL'].data for x in cutout_
 
 #In mask
 bad_mask_f444w_1 = np.zeros(len(dat_f444w_stacked), dtype=bool)
-# bad_mask_f444w_1[~empty_mask_f444w] = sfftmask_f444w[yvals, xvals][~empty_mask_f444w] #For non-empty cutouts, use sfft mask
-# bad_mask_f444w_1[empty_mask_f444w] = submask_f444w[yvals, xvals][empty_mask_f444w] #For empty cutouts, use sub mask
 bad_mask_f444w_1 = submask_f444w[yvals, xvals] #Use sub mask for everything
 bad_mask_f444w_1[ yvals<0 ] = True
 bad_mask_f444w_1[ xvals<0 ] = True

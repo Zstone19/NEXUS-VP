@@ -14,7 +14,7 @@ size = (1201,1201)
 bands = ['F200W', 'F444W']
 
 names = ['deep']
-epochs = ['04']
+epochs = ['06']
 
 
 for name, epoch in zip(names, epochs):

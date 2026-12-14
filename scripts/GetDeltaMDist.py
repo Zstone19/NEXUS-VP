@@ -35,19 +35,6 @@ def fitfunc(xvals, A, B, mstar=0, alpha=0, beta=0):
     D = ystar - (A*mstar**3 + B*mstar**2 + C*mstar)
     
     yvals_fit = A*xvals**3 + B*xvals**2 + C*xvals + D
-
-    #Need the dip (y' = 0) to be before mstar
-    # fill_val = 10000
-    # if alpha < (3.*A*mstar + 2.*B)*(mstar - 1.):
-        
-    #     if isinstance(xvals, np.ndarray):
-    #         yvals_fit[xvals > mstar] = fill_val
-    #     elif isinstance(xvals, list):
-    #         yvals_fit = [fill_val if x > mstar else y for x, y in zip(xvals, yvals_fit)]
-    #     else:
-    #         if xvals > mstar:
-    #             yvals_fit = fill_val
-
     return yvals_fit 
 
 
@@ -189,7 +176,7 @@ def fit_for_mean_curve(mavg_vals_fit, binned_dm_std, err, mag_centers, mstar=26,
     return mstar, coeffs0, coeffs1
 
 
-def fit_for_mean_curve_posslope(mavg_vals_fit, binned_dm_std, err, mag_centers, mstar=26, slope_max=.005):
+def fit_for_mean_curve_posslope(mavg_vals_fit, binned_dm_std, err, mag_centers, mstar=26, min_mstar=23, slope_max=.005):
     A0 = 1.
     B0 = 1.
     C0 = 1.
@@ -229,7 +216,8 @@ def fit_for_mean_curve_posslope(mavg_vals_fit, binned_dm_std, err, mag_centers, 
             break
 
 
-        if mstar-.05 < mag_centers[0]:
+        # if mstar-.05 < mag_centers[0]:
+        if mstar-.05 < min_mstar:
             coeffs0 = np.polyfit(mavg_vals_fit[mavg_vals_fit <= mstar], binned_dm_std[mavg_vals_fit <= mstar], 0)
             
             coeffs0 = np.array([0., coeffs0[0]])
@@ -476,7 +464,7 @@ def unbias_dm(dat_in, suffix='', nmin=50, max_slope=1e-3, dmag=0.5, mstar_init=2
 
             #Fit dm_mean and dmerr_med and dm_std
             mstar_dmerr_med, coeffs0_dmerr_med, coeffs1_dmerr_med = fit_for_mean_curve(mag_centers[~nanmask], binned_dmerr_med[~nanmask], np.ones((~nanmask).sum()), mag_centers, mstar=26., min_mstar=mag_centers[0], slope_max=max_slope)
-            mstar_dm_mean, coeffs0_dm_mean, coeffs1_dm_mean = fit_for_mean_curve(mag_centers[~nanmask], binned_dm_mean[~nanmask], np.ones((~nanmask).sum()), mag_centers, mstar=26.5, min_mstar=24.5, slope_max=max_slope)  
+            mstar_dm_mean, coeffs0_dm_mean, coeffs1_dm_mean = fit_for_mean_curve(mag_centers[~nanmask], binned_dm_mean[~nanmask], np.ones((~nanmask).sum()), mag_centers, mstar=27, min_mstar=24.5, slope_max=max_slope)  #mstar=26.5
             mstar_dm_std, coeffs0_dm_std, coeffs1_dm_std = fit_for_mean_curve_posslope(mag_centers[~nanmask], binned_dm_std[~nanmask], np.ones((~nanmask).sum()), mag_centers, mstar=mstar_init, slope_max=max_slope)
             
             
@@ -639,7 +627,7 @@ def unbias_dm(dat_in, suffix='', nmin=50, max_slope=1e-3, dmag=0.5, mstar_init=2
 
 if __name__ == '__main__':
     names = ['wide', 'deep']
-    epochs = ['01', '03']
+    epochs = ['01', '06']
     name_prefix = '{}{}_{}{}'.format(names[0], epochs[0], names[1], epochs[1])
     
     #For wide01-deep01, used mstar_init=24.5

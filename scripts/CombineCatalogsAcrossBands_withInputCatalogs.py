@@ -63,7 +63,7 @@ def match_tables(tab_diff, tab_total, matching_radius=0.1):
 if __name__ == '__main__':
     bands = ['F200W', 'F444W']
     names = ['wide', 'deep']
-    epochs = ['01', '03']
+    epochs = ['01', '06']
     apers = [0.2, 0.3, 0.5] #arcsec
     
     name_prefix = '{}{}_{}{}'.format(names[0], epochs[0], names[1], epochs[1])
@@ -75,7 +75,7 @@ if __name__ == '__main__':
     fname_edr = '/data3/web/nexus/edr/nircam/catalog/wide_ep1_01_src_catalog_v1.fits'
     fname_zcat = '/data3/web/nexus_collab/nircam/catalogs/nexus_Wide_ep01+Deep_ep01+ep02_nircam_catalog_with_zphot.fits'
     zcat = Table.read(fname_zcat)
-    
+
     fname_vi_f200w = maindir + 'nexus_{}_nuclear_variability_cutouts_VI/bad_sources_F200W.txt'.format(name_prefix)
     fname_vi_f444w = maindir + 'nexus_{}_nuclear_variability_cutouts_VI/bad_sources_F444W.txt'.format(name_prefix)
 
@@ -226,7 +226,7 @@ if __name__ == '__main__':
                 
                 
 
-                
+
     #Only in F444W
     tab3 = Table()
     tab3['RA'] = np.nanmedian( np.vstack([unmatched_f444w['RA_REFStack'].data, unmatched_f444w['RA_DiffStackSub']]), axis=0)

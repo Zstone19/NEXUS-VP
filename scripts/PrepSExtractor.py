@@ -13,7 +13,7 @@ sexdir_og_sfft = maindir + 'nuclear_variability_wide01_deep01/sfftsource_combine
 sexdir_og_sub = maindir + 'nuclear_variability_wide01_deep01/subsource_combined_nexus_wide01_deep01/'
 
 names = ['wide', 'deep']
-epochs = ['01', '03']
+epochs = ['01', '06']
 bands = ['F200W', 'F444W']
 prefix1 = '{}{}'.format(names[0], epochs[0])
 prefix2 = '{}{}'.format(names[1], epochs[1])
@@ -185,7 +185,8 @@ for b in bands:
 # Copy SExtractor config for input images
 ###########
 for b in bands:
-    sexdir_og = '/data4/jwst/nexus/reduced_data/SEXtractor/configs/'
+    # sexdir_og = '/data4/jwst/nexus/reduced_data/SEXtractor/configs/'
+    sexdir_og = '/data8/JWST/NEXUS/NIRCam/Image/reduced_data/SEXtractor/configs/'
     inds = [6, 9, 21, 37, 43, 60, 69, 87, 49, 68]
     
     #REF

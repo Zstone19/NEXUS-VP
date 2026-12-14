@@ -7,101 +7,13 @@ from astropy.nddata import Cutout2D
 
 import numpy as np
 import os
-import glob
-import shutil
-
-# import sys
-# sys.path.append('../NEXUS-VP/src/')
-# sys.path.append('../NEXUS-VP/src/psf')
-# import psf_euclid as psfe
-# import align as al
-
 
 bands = ['f444w', 'f200w']
 names = ['wide', 'deep']
-epochs = ['01', '04']
+epochs = ['01', '06']
 
-
-# maindir = '/data3/web/nexus_collab/NIRCam/Deep_epoch/epoch1/60mas/'
 output_dir = '/data6/stone28/nexus/NEXUS/cropped_{}{}_{}{}/'.format(names[0], epochs[0], names[1], epochs[1])
 os.makedirs(output_dir, exist_ok=True)
-
-
-# for b in bands:
-#     fnames1 = [maindir1 + 'wide_ep1_01_' + b +'_i2d_' + x + '.fits.gz' for x in ['data', 'wht', 'err']]
-#     fnames2 = [maindir2 + 'nexus_deep_epoch1_' + b + '_i2d_' + x + '.fits' for x in ['data', 'weight', 'error']] 
-        
-#     outdir = output_dir + 'align_' + b + '/'
-#     os.makedirs(outdir, exist_ok=True)
-    
-#     fout1 = [outdir + 'nexus_wide_ep1_' + b + '_' + x + '.fits' for x in ['data', 'wht', 'err']]
-#     fout2 = [outdir + 'nexus_deep_ep1_' + b + '_' + x + '.fits' for x in ['data', 'wht', 'err']]   
-
-
-
-#     suffixes = ['data', 'wht', 'err']
-#     for fin, fout in zip(fnames1, fout1):
-#         if os.path.exists(fout):
-#             continue
-        
-#         for s in suffixes:
-#             if s == 'data':
-#                 with fits.open(fin) as hdul:
-#                     hdr = hdul[0].header
-                    
-#             if s == 'wht':
-#                 with fits.open(fin) as hdul:
-#                     wht = hdul[0].data
-
-#                 mask = np.zeros_like(wht)
-#                 filter_mask = (wht == 0)
-#                 mask[filter_mask] = 1
-#                 mask = mask.astype(int)
-                
-#                 fits.writeto(outdir + 'nexus_wide_ep1_' + b + '_mask.fits', mask, hdr, overwrite=True)
-            
-#             else:
-#                 with fits.open(fin) as hdul:
-#                     data = hdul[0].data
-#                     hdr = hdul[0].header
-                
-#                 fits.writeto(fout, data, hdr, overwrite=True)                
-       
-
-
-#     for fin, fout in zip(fnames2, fout2):
-#         if os.path.exists(fout):
-#             continue
-        
-#         for s in suffixes:
-#             if s == 'data':
-#                 with fits.open(fin) as hdul:
-#                     hdr = hdul[0].header
-                    
-#             if s == 'wht':
-#                 with fits.open(fin) as hdul:
-#                     wht = hdul[0].data
-
-#                 mask = np.zeros_like(wht)
-#                 filter_mask = (wht == 0)
-#                 mask[filter_mask] = 1
-#                 mask = mask.astype(int)
-                
-#                 fits.writeto(outdir + 'nexus_deep_ep1_' + b + '_mask.fits', mask, hdr, overwrite=True)
-            
-#             else:
-#                 shutil.copy(fin, fout)
-
-
-# #Run SWarp
-# fname_default = '/home/stone28/projects/WebbDiffImg/pipeline/param_files/default.swarp'
-
-# for b in bands:
-#     swarp_dir = output_dir + 'align_' + b + '/'
-#     ref_name = 'nexus_wide_ep1_' + b
-#     sci_name = 'nexus_deep_ep1_' + b
-
-#     al.align_frames(swarp_dir, fname_default, ref_name, sci_name, masktype='manual', ncpu=60, verbose=False)
 
 
 for b in bands:

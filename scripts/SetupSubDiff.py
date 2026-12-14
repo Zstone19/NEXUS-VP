@@ -5,7 +5,7 @@ import numpy as np
 
 
 names = ['wide', 'deep']
-epochs = ['01', '04']
+epochs = ['01', '06']
 
 
 for jwst_band in ['F200W', 'F444W']:
